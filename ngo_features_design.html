@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO Website Features Highlight</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Trustworthy NGO Palette */
+            --primary: #1e3a8a; /* Deep Navy Blue */
+            --primary-light: #dbeafe;
+            --secondary: #f97316; /* Warm Coral/Orange for CTA */
+            --bg-canvas: #f3f4f6;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            /* Figma-like canvas background with subtle dots */
+            background-color: var(--bg-canvas);
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 4rem 2rem;
+            min-height: 100vh;
+        }
+
+        .presentation-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 4rem;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        /* Figma frame label simulation */
+        .presentation-container::before {
+            content: "# NGO Website Features - V1 (Final)";
+            position: absolute;
+            top: -25px;
+            left: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #6b7280;
+            font-family: monospace;
+        }
+
+        .header {
+            text-align: left;
+            margin-bottom: 4rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+        }
+
+        .feature-showcase {
+            display: flex;
+            flex-direction: column;
+            gap: 5rem;
+        }
+
+        .feature-block {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .feature-block:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Mockup Window Style */
+        .mockup-window {
+            flex: 1.2;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+        }
+
+        .mockup-header {
+            background: #f9fafb;
+            padding: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .mockup-body {
+            padding: 3rem 2rem;
+        }
+
+        /* Annotation Card */
+        .annotation {
+            flex: 1;
+            padding: 1rem;
+            position: relative;
+        }
+
+        .annotation-label {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.4rem 1rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .annotation h3 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .annotation p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        /* Specific Mockup Styles */
+        /* 1. Donation */
+        .donation-ui {
+            text-align: center;
+        }
+        .donation-amounts {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        .amount-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--primary-light);
+            background: #fff;
+            border-radius: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .amount-btn.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .donate-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            box-shadow: 0 4px 6px -1px rgba(249, 115, 22, 0.3);
+        }
+
+        /* 2. Impact Showcase */
+        .impact-ui {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            text-align: center;
+        }
+        .impact-stat {
+            padding: 2rem 1rem;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+        .impact-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.05em;
+        }
+        .impact-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* 3. Volunteer Form */
+        .volunteer-ui form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .volunteer-ui input, .volunteer-ui select {
+            padding: 1rem;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .volunteer-ui button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* 4. Campaigns */
+        .campaigns-ui {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .campaign-card {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .campaign-img {
+            height: 140px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .campaign-content {
+            padding: 1.25rem;
+        }
+        .progress-bar {
+            height: 8px;
+            background: #f3f4f6;
+            border-radius: 4px;
+            margin-top: 1.25rem;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--secondary);
+            width: 75%;
+            border-radius: 4px;
+        }
+
+        /* 5. Testimonials */
+        .testimonial-ui {
+            padding: 2.5rem;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            position: relative;
+        }
+        .testimonial-ui::before {
+            content: '"';
+            position: absolute;
+            top: 1rem;
+            left: 1.5rem;
+            font-size: 4rem;
+            color: var(--primary-light);
+            font-family: serif;
+            line-height: 1;
+        }
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+            line-height: 1.7;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        .author-info h4 {
+            font-size: 1rem;
+            margin: 0;
+            font-weight: 700;
+        }
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container">
+        <header class="header">
+            <h1>InAmigos Foundation</h1>
+            <p>Essential NGO Website Features • Layout & UI Explorations</p>
+        </header>
+
+        <div class="feature-showcase">
+            
+            <!-- Feature 1 -->
+            <div class="feature-block">
+                <div class="mockup-window">
+                    <div class="mockup-header">
+                        <div class="mockup-dot dot-red"></div>
+                        <div class="mockup-dot dot-yellow"></div>
+                        <div class="mockup-dot dot-green"></div>
+                    </div>
+                    <div class="mockup-body donation-ui">
+                        <h2 style="margin-bottom: 10px;">Support Our Mission</h2>
+                        <p style="color: #6b7280; font-size: 0.9rem;">Your contribution helps us create lasting change.</p>
+                        <div class="donation-amounts">
+                            <div class="amount-btn">₹500</div>
+                            <div class="amount-btn active">₹1000</div>
+                            <div class="amount-btn">₹2500</div>
+                        </div>
+                        <button class="donate-btn">Donate Now</button>
+                    </div>
+                </div>
+                <div class="annotation">
+                    <span class="annotation-label">Feature 01</span>
+                    <h3>Frictionless Donation Section</h3>
+                    <p>A clear, prominent donation block with pre-selected tier amounts. This reduces cognitive load for users and encourages higher contribution rates. The use of a contrasting "Call to Action" button ensures it stands out.</p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="feature-block">
+                <div class="mockup-window">
+                    <div class="mockup-header">
+                        <div class="mockup-dot dot-red"></div>
+                        <div class="mockup-dot dot-yellow"></div>
+                        <div class="mockup-dot dot-green"></div>
+                    </div>
+                    <div class="mockup-body impact-ui">
+                        <div class="impact-stat">
+                            <div class="impact-number">10K+</div>
+                            <div class="impact-label">Lives Impacted</div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="impact-number">50+</div>
+                            <div class="impact-label">Active Projects</div>
+                        </div>
+                        <div class="impact-stat">
+                            <div class="impact-number">200</div>
+                            <div class="impact-label">Volunteers</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="annotation">
+                    <span class="annotation-label">Feature 02</span>
+                    <h3>Impact Showcase (Metrics)</h3>
+                    <p>Building trust is crucial for an NGO. Displaying real-time or updated metrics in a clean, visual format instantly communicates the organization's scale and effectiveness to potential donors and volunteers.</p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="feature-block">
+                <div class="mockup-window">
+                    <div class="mockup-header">
+                        <div class="mockup-dot dot-red"></div>
+                        <div class="mockup-dot dot-yellow"></div>
+                        <div class="mockup-dot dot-green"></div>
+                    </div>
+                    <div class="mockup-body volunteer-ui">
+                        <h3 style="margin-bottom: 1rem;">Join the Movement</h3>
+                        <form>
+                            <input type="text" placeholder="Full Name">
+                            <input type="email" placeholder="Email Address">
+                            <select>
+                                <option>Select Area of Interest</option>
+                                <option>Education</option>
+                                <option>Healthcare</option>
+                                <option>Environment</option>
+                            </select>
+                            <button type="button">Become a Volunteer</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="annotation">
+                    <span class="annotation-label">Feature 03</span>
+                    <h3>Accessible Volunteer Form</h3>
+                    <p>An easy-to-use, embedded form that allows users to quickly sign up as volunteers. By keeping the fields minimal and categorizing interests, we increase the conversion rate of casual visitors into active participants.</p>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="feature-block">
+                <div class="mockup-window">
+                    <div class="mockup-header">
+                        <div class="mockup-dot dot-red"></div>
+                        <div class="mockup-dot dot-yellow"></div>
+                        <div class="mockup-dot dot-green"></div>
+                    </div>
+                    <div class="mockup-body campaigns-ui">
+                        <div class="campaign-card">
+                            <div class="campaign-img">Image Placeholder</div>
+                            <div class="campaign-content">
+                                <h4 style="font-size: 0.9rem;">Rural Education Drive</h4>
+                                <div class="progress-bar"><div class="progress-fill"></div></div>
+                                <p style="font-size: 0.75rem; margin-top: 5px; color: #6b7280;">75% Funded</p>
+                            </div>
+                        </div>
+                        <div class="campaign-card">
+                            <div class="campaign-img">Image Placeholder</div>
+                            <div class="campaign-content">
+                                <h4 style="font-size: 0.9rem;">Clean Water Initiative</h4>
+                                <div class="progress-bar"><div class="progress-fill" style="width: 40%"></div></div>
+                                <p style="font-size: 0.75rem; margin-top: 5px; color: #6b7280;">40% Funded</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="annotation">
+                    <span class="annotation-label">Feature 04</span>
+                    <h3>Active Campaigns & Progress</h3>
+                    <p>Highlighting specific, ongoing campaigns rather than just a general donation pool. Adding progress bars creates a sense of urgency and transparency, showing exactly where funds are going and how close the goal is.</p>
+                </div>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="feature-block">
+                <div class="mockup-window">
+                    <div class="mockup-header">
+                        <div class="mockup-dot dot-red"></div>
+                        <div class="mockup-dot dot-yellow"></div>
+                        <div class="mockup-dot dot-green"></div>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="testimonial-ui">
+                            <p class="testimonial-text">"Volunteering with InAmigos Foundation has been the most fulfilling experience. Seeing the direct impact on children's lives is truly incredible."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar"></div>
+                                <div class="author-info">
+                                    <h4>Priya Sharma</h4>
+                                    <p>Lead Volunteer, Education Program</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="annotation">
+                    <span class="annotation-label">Feature 05</span>
+                    <h3>Testimonials & Success Stories</h3>
+                    <p>Social proof is powerful. Showcasing real stories from volunteers, beneficiaries, or donors creates an emotional connection and validates the foundation's work to new visitors.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
